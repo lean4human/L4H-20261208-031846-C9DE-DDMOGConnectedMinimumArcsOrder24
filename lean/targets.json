@@ -24,6 +24,30 @@
           "value": "这一特例判定在 24 阶时，要求连通是否会使最少弧数高于只要求无孤立点的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The order is fixed and exceeds one. Weak connectivity is the underlying graph condition. A graph with an isolate is in neither class, and a disconnected graph with positive degrees may belong to the comparison class. The Table 2 ceiling branch applies.",
+        "correspondence": {
+          "conclusion": "Two IsLeast claims give explicit attainment and universal lower bounds for the connected and no-isolate classes, both with value 36.",
+          "correspondence": "Weighted cancellation reduces the common weight condition to zero. Ordered adjacent pairs count arcs one at a time. Connectedness on 24 vertices implies the no-isolate condition, and Table 2 at n = 24 gives the same number.",
+          "definitions": "Use finite oriented simple graphs, vertex weights given by the incoming sum minus the outgoing sum, and bijective labels in the integer interval from 1 to 24.",
+          "hypotheses": "Fin 24 represents arbitrary sets of order 24 by transport. Std.Asymm excludes loops and opposite arcs. Connectedness and having no isolated vertices are expressed on the underlying undirected simple graph.",
+          "reviewer": "site-review-FmjccZrIUukabkupLAcNB_PnvMRz5MdNooNeaPfar-I",
+          "scope": "This target resolves both questions at order 24. The varying-order classification and the paper’s separate ornament questions are outside this fixed-order target.",
+          "source_statement": "Both clauses of Question 1.15 in arXiv:2611.10196v1, specialized to n = 24, together with the paper’s baseline MS(24) in Definition 1.13, Theorem 1.14 and Table 2."
+        },
+        "dependencies": "Definitions 1.1, 1.2 and 1.13, Theorem 1.14, Table 2 and Lemma 3.1 of arXiv:2611.10196v1 fix semantics and prior results. The adapter was compiled with Lean 4.35.0 against frozen target bytes and the pinned TrureTuring modules.",
+        "domains": "The graph carrier is Fin 24, vertex labels are integers ranging bijectively from 1 through 24, and arc counts are natural numbers.",
+        "evidence": {
+          "audit_sha256": "956ae6db56257be0d785e88c1ef4851da4b0fba0b2292abad9be18fae6597fc0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8bada04c186b626db1fa7dc4cf6d317506abc21c32d3dbf61ea7bea7c6729d0c"
+        },
+        "nonvacuity": "The pinned 36-arc witness on labels 1 through 24 attains each minimum. Its orientation, weights, size and underlying connectedness were also checked independently.",
+        "preparer": "site-publication-85bd7635611335c54a9df53d22b3e658c6573dde",
+        "reviewer": "site-review-FmjccZrIUukabkupLAcNB_PnvMRz5MdNooNeaPfar-I",
+        "source_sha256": "3936ee343b742c2f2ff67b78eb78d68bad2be7ce71540938828889b8e6565f4f",
+        "target_digest": "14839882e16283effb7bf9b4722e396c783ed4847ce0afbcc87d8de65a5bae11"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "85bd7635611335c54a9df53d22b3e658c6573dde",
         "sha256": "3936ee343b742c2f2ff67b78eb78d68bad2be7ce71540938828889b8e6565f4f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "14839882e16283effb7bf9b4722e396c783ed4847ce0afbcc87d8de65a5bae11"
     }
   }
