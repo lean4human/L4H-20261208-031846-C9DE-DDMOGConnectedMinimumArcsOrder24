@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-031846-C9DE-DDMOGConnectedMinimumArcsOrder24",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the minimum number of arcs among connected difference distance magic oriented graphs (DDMOGs) on exactly $24$ vertices. Show that the minimum is attained and compare it with $MS(24)=36$, the minimum over all $24$-vertex DDMOGs with no isolated vertices given by Theorem 1.14 and Table 2.",
+          "title": "Minimum arc count of a connected difference distance magic oriented graph on 24 vertices",
+          "value": "At order 24, the comparison determines whether connectivity imposes a higher minimum arc count than merely requiring no isolated vertices."
+        },
+        "zh": {
+          "statement": "求恰有 $24$ 个顶点的连通差分距离幻定向图（DDMOG）的最少弧数，并证明该最小值可以达到。将它与定理 1.14 和表 2 给出的 $MS(24)=36$ 比较。这里 $MS(24)$ 是所有无孤立点的 24 阶 DDMOG 的最少弧数。",
+          "title": "24 阶连通差分距离幻定向图的最少弧数",
+          "value": "这一特例判定在 24 阶时，要求连通是否会使最少弧数高于只要求无孤立点的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "Question 1.15 at n = 24. Definitions 1.1–1.2 and 1.13, Theorem 1.14 and Table 2, and Lemma 3.1.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.15. Their Theorem 1.14 and Table 2 give MS(24) = 36 for the class with no isolated vertices, and their Lemma 3.1 gives the 36-arc lower bound, using the degree restriction credited in Lemma 1.3 to Altman et al. The paragraph preceding Question 1.15 reports connected attainment at orders 13 through 23. In TrureTuring, the pinned declaration connectedArcCounts24_isLeast supplies a connected 36-arc orientation and proves leastness.",
+        "revision": "85bd7635611335c54a9df53d22b3e658c6573dde",
+        "sha256": "3936ee343b742c2f2ff67b78eb78d68bad2be7ce71540938828889b8e6565f4f"
+      },
+      "state": "preparing",
+      "target_digest": "14839882e16283effb7bf9b4722e396c783ed4847ce0afbcc87d8de65a5bae11"
+    }
+  }
 }
