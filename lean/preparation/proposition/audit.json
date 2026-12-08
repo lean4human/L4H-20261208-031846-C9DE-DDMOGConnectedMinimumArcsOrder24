@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Loops and opposing arcs are excluded. Orders outside 24 are outside this specialization. The carrier is nonempty and nontrivial.",
+      "clause": "order-and-orientation",
+      "conclusion": "Every admissible graph has exactly the same arc count after reindexing and each Lean graph determines an orientation of its underlying simple graph.",
+      "definitions": "A Digraph adjacency relation gives one possible arc for each ordered vertex pair. Std.Asymm excludes loops and opposite arcs.",
+      "dependencies": "Definition 1.2 uses an orientation of a graph. Lean Digraph, Std.Asymm and toSimpleGraphInclusive give its oriented and underlying relations.",
+      "hypotheses": "The carrier has exactly 24 vertices and adjacency is asymmetric. Transport along a bijection preserves adjacency and ordered-pair counts.",
+      "nonvacuity": "The pinned order-24 certificate has a valid asymmetric 36-arc relation on Fin 24.",
+      "quantifiers": "All finite oriented simple graphs on exactly 24 vertices are covered by reindexing their vertices with Fin 24.",
+      "scope_and_credit": "This fixes the order in Question 1.15 of Aceska, Lort, Ripperger and Wilcher at 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both labels 1 and 24 are included. Zero, repeats and gaps in the labels are excluded by the bijection onto the inclusive interval.",
+      "clause": "ddm-labeling",
+      "conclusion": "The common weight is zero because the sum of all labels is positive. Conversely the frozen zero-weight condition gives common constant zero.",
+      "definitions": "The Lean weight subtracts the outgoing label sum from the incoming label sum, exactly as in Definition 1.1.",
+      "dependencies": "Definitions 1.1 and 1.2 and the paragraph after Definition 1.2 fix the weight sign and the zero-constant convention.",
+      "hypotheses": "Definition 1.2 requires a common weight. Multiplying each weight by its vertex label and summing cancels each arc product once with each sign. The sum of labels is 300.",
+      "nonvacuity": "The certificate uses the labels i + 1 on Fin 24 and the incoming and outgoing sums agree at all 24 vertices.",
+      "quantifiers": "An admissible orientation admits a bijection onto all consecutive integer labels from 1 to 24. Balance holds for every vertex.",
+      "scope_and_credit": "Respect the source definitions and the attribution of Definition 1.2 to Altman et al.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Disconnected zero-weight orientations are excluded from the connected class even when they have no isolated vertices. At fixed order 24 connectivity excludes all isolates.",
+      "clause": "connected-minimum",
+      "conclusion": "The connected least value is 36, with an attainment witness and a universal lower bound. Handshaking gives 72 ≤ 2m.",
+      "definitions": "SimpleGraph.Connected is applied to the underlying simple graph. Its adjacency forgets arc directions and any two vertices must be joined by an undirected walk.",
+      "dependencies": "Lemma 3.1 supplies the lower bound at this order using the degree observation credited to Altman et al. The pinned Lean theorem supplies connected attainment.",
+      "hypotheses": "A connected graph on 24 vertices has positive degree at every vertex. DDM balance and injectivity then force each vertex to have degree at least three.",
+      "nonvacuity": "The independently checked TrureTuring witness has 36 distinct arcs, all 24 vertices reachable from vertex zero in the underlying graph and weight zero everywhere.",
+      "quantifiers": "The leastness condition supplies an oriented labeled graph attaining 36 and bounds every admissible finite graph on 24 vertices.",
+      "scope_and_credit": "The paper asks Question 1.15 and reports connected attainment for orders 13 through 23. The pinned TrureTuring declaration supplies the order-24 witness and formal leastness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The no-isolate class permits disconnected graphs whose every vertex has a neighbor. The other congruence branch of Table 2 is outside order 24.",
+      "clause": "compare-paper-minimum",
+      "conclusion": "The connected minimum is equal to MS(24) = 36. The second conjunct formalizes baseline attainment and the bound for the full no-isolate class.",
+      "definitions": "Definition 1.13 calls this baseline MS(24). The predicate requiring an underlying neighbor for every vertex expresses absence of isolated vertices.",
+      "dependencies": "Definition 1.13, Theorem 1.14, Table 2 and Lemma 3.1 give the baseline and lower bound. The adapter uses the pinned degree-sum theorem and connected witness.",
+      "hypotheses": "Table 2 uses the ceiling branch since 24 ≥ 10 and 24 is congruent to 0 modulo 4. The connected witness also has positive degree at every vertex.",
+      "nonvacuity": "The same connected 36-arc graph is an admissible witness for the broader class by connectedness on a nonsingleton carrier.",
+      "quantifiers": "This leastness property covers every admissible order-24 orientation with no isolated vertices and asserts an attaining member.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher already give MS(24) = 36. TrureTuring supplies equality by proving that the connected minimum reaches the same bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8bada04c186b626db1fa7dc4cf6d317506abc21c32d3dbf61ea7bea7c6729d0c",
+  "repository": "lean4human/L4H-20261208-031846-C9DE-DDMOGConnectedMinimumArcsOrder24",
+  "reviewer_operation": "site-review-FmjccZrIUukabkupLAcNB_PnvMRz5MdNooNeaPfar-I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed-order manuscript preserves both clauses of Question 1.15 at n = 24. It quantifies over all oriented simple graphs on 24 vertices with the stated DDM labeling. One conjunct gives the attained connected minimum with a universal lower bound and the other does the same for the no-isolate baseline, yielding equality. The comparison agrees with the exact Table 2 ceiling branch. This leaves out no clause of the selected order-24 question.",
+  "source_digest": "3936ee343b742c2f2ff67b78eb78d68bad2be7ce71540938828889b8e6565f4f",
+  "target_id": "proposition"
+}
